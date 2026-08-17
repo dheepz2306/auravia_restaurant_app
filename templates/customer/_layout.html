@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid" style="margin-top:76px;">
+  <div class="row g-0">
+    <div class="col-lg-2">
+      <div class="dash-sidebar">
+        <div class="text-center mb-4 px-3">
+          <img src="{{ url_for('static', filename='images/' + (current_user.profile_image or 'default-avatar.png')) }}" onerror="this.src='{{ url_for('static', filename='images/default-avatar.png') }}'" class="rounded-circle mb-2" width="64" height="64" style="object-fit:cover;border:2px solid var(--gold);">
+          <h6 class="text-white mb-0">{{ current_user.full_name }}</h6>
+          <small style="color:var(--text-muted);">{{ current_user.email }}</small>
+        </div>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='dashboard' }}" href="{{ url_for('dashboard') }}"><i class="fa-solid fa-gauge"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='profile' }}" href="{{ url_for('profile') }}"><i class="fa-solid fa-user"></i>Profile</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='cart' }}" href="{{ url_for('cart') }}"><i class="fa-solid fa-bag-shopping"></i>My Cart</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='orders' }}" href="{{ url_for('order_history') }}"><i class="fa-solid fa-receipt"></i>Order History</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='reservations' }}" href="{{ url_for('reservation_history') }}"><i class="fa-solid fa-calendar-check"></i>Reservations</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('menu') }}"><i class="fa-solid fa-utensils"></i>Order Food</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('reservation') }}"><i class="fa-solid fa-champagne-glasses"></i>New Reservation</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-10">
+      <div class="p-4 p-md-5">
+        {% block dash_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

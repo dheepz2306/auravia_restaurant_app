@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Gallery | {{ RESTAURANT_NAME }}{% endblock %}
+{% block content %}
+
+<section class="hero" style="height:50vh;min-height:340px;">
+  <div class="hero-content">
+    <div class="hero-eyebrow">A Visual Journey</div>
+    <h1 class="hero-title">Our <em>Gallery</em></h1>
+  </div>
+</section>
+
+<section class="section pt-5">
+  <div class="container">
+    <div class="row g-3">
+      {% for g in images %}
+      <div class="col-lg-3 col-md-4 col-6 reveal">
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imgModal{{ g.id }}" style="cursor:pointer;">
+          <img src="{{ url_for('static', filename='images/gallery/' + g.image) }}" onerror="this.src='{{ url_for('static', filename='images/menu-placeholder.jpg') }}'" alt="{{ g.title }}">
+          <div class="gallery-overlay">
+            <span class="text-white small">{{ g.title }} <br><span class="text-gold" style="font-size:0.7rem;">{{ g.category }}</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="imgModal{{ g.id }}" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content bg-black border-secondary">
+            <div class="modal-body p-0">
+              <img src="{{ url_for('static', filename='images/gallery/' + g.image) }}" onerror="this.src='{{ url_for('static', filename='images/menu-placeholder.jpg') }}'" class="img-fluid w-100" alt="{{ g.title }}">
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center py-5">
+        <i class="fa-solid fa-images fs-1 text-gold mb-3"></i>
+        <p style="color:var(--text-muted);">Our gallery is being curated. Please check back soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

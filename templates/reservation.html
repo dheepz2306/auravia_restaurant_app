@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Table Reservation | {{ RESTAURANT_NAME }}{% endblock %}
+{% block content %}
+
+<section class="hero" style="height:50vh;min-height:340px;">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Book Your Table</div>
+    <h1 class="hero-title">Reserve Your <em>Evening</em></h1>
+  </div>
+</section>
+
+<section class="section pt-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 reveal">
+        <div class="glass-card p-4 p-md-5">
+          <form class="form-luxury needs-validation" method="post" action="{{ url_for('reservation') }}" novalidate>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label>Full Name</label>
+                <input type="text" name="name" class="form-control" value="{{ current_user.full_name if current_user.is_authenticated and current_user.__class__.__name__ == 'User' else '' }}" required>
+              </div>
+              <div class="col-md-6">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" class="form-control" value="{{ current_user.phone if current_user.is_authenticated and current_user.__class__.__name__ == 'User' else '' }}" required>
+              </div>
+              <div class="col-md-6">
+                <label>Email Address</label>
+                <input type="email" name="email" class="form-control" value="{{ current_user.email if current_user.is_authenticated and current_user.__class__.__name__ == 'User' else '' }}" required>
+              </div>
+              <div class="col-md-6">
+                <label>Number of Guests</label>
+                <select name="guests" class="form-select" required>
+                  {% for i in range(1, 13) %}<option value="{{ i }}">{{ i }} Guest{{ 's' if i > 1 else '' }}</option>{% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label>Date</label>
+                <input type="date" id="reservation-date" name="date" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label>Time</label>
+                <select name="time" class="form-select" required>
+                  {% for t in ['12:00 PM','12:30 PM','1:00 PM','1:30 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','9:30 PM'] %}
+                  <option value="{{ t }}">{{ t }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-12">
+                <label>Special Request (optional)</label>
+                <textarea name="special_request" class="form-control" placeholder="Birthday celebration, window seating, dietary needs..."></textarea>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-gold px-5"><i class="fa-solid fa-champagne-glasses me-2"></i>Confirm Reservation</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-4 offset-lg-1 reveal mt-5 mt-lg-0">
+        <h4 class="text-white mb-4">Need Help?</h4>
+        <p style="color:var(--text-muted);"><i class="fa-solid fa-phone text-gold me-2"></i>{{ RESTAURANT_PHONE }}</p>
+        <p style="color:var(--text-muted);"><i class="fa-solid fa-envelope text-gold me-2"></i>{{ RESTAURANT_EMAIL }}</p>
+        <p style="color:var(--text-muted);"><i class="fa-solid fa-clock text-gold me-2"></i>Lunch: 12:00 PM – 3:30 PM<br>Dinner: 7:00 PM – 11:00 PM</p>
+        <p style="color:var(--text-muted);font-size:0.85rem;">For parties of 12 or more, please call us directly to arrange a private setting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

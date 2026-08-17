@@ -1,0 +1,39 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'messages' %}
+{% block title %}Contact Messages | {{ RESTAURANT_NAME }}{% endblock %}
+{% block dash_content %}
+
+<div class="eyebrow">Guest Inbox</div>
+<h2 class="section-title mb-4" style="font-size:2rem;">Contact Messages</h2>
+
+<div class="row g-4">
+  {% for m in messages %}
+  <div class="col-lg-6">
+    <div class="glass-card p-4 {% if not m.is_read %}border-gold{% endif %}" style="{% if not m.is_read %}border-color: var(--gold);{% endif %}">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <h6 class="text-white mb-0">{{ m.name }} {% if not m.is_read %}<span class="badge bg-warning text-dark ms-2">New</span>{% endif %}</h6>
+          <small style="color:var(--text-muted);">{{ m.email }} {% if m.phone %}· {{ m.phone }}{% endif %}</small>
+        </div>
+        <small style="color:var(--text-muted);">{{ m.created_at.strftime('%d %b %Y') }}</small>
+      </div>
+      <p class="text-gold small mb-1">{{ m.subject }}</p>
+      <p style="color:var(--text-muted);">{{ m.message }}</p>
+      <div class="d-flex gap-2">
+        {% if not m.is_read %}
+        <form method="post" action="{{ url_for('admin_message_read', msg_id=m.id) }}">
+          <button class="btn btn-sm btn-outline-gold">Mark as Read</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('admin_message_delete', msg_id=m.id) }}" onsubmit="return confirm('Delete this message?');">
+          <button class="btn btn-sm btn-outline-danger border-0">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><p style="color:var(--text-muted);">No messages yet.</p></div>
+  {% endfor %}
+</div>
+
+{% endblock %}

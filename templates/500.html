@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Server Error | {{ RESTAURANT_NAME }}{% endblock %}
+{% block content %}
+<div class="auth-wrap text-center">
+  <div class="reveal">
+    <h1 class="hero-title" style="font-size:6rem;">5<span class="text-gold">0</span>0</h1>
+    <p style="color:var(--text-muted);" class="mb-4">Something went wrong in our kitchen. Please try again shortly.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-gold">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

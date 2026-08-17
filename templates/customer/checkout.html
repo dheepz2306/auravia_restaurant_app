@@ -1,0 +1,57 @@
+{% extends "customer/_layout.html" %}
+{% set active = 'cart' %}
+{% block title %}Checkout | {{ RESTAURANT_NAME }}{% endblock %}
+{% block dash_content %}
+
+<div class="eyebrow">Almost There</div>
+<h2 class="section-title mb-4" style="font-size:2.2rem;">Checkout</h2>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="glass-card p-4 p-md-5">
+      <form class="form-luxury needs-validation" method="post" novalidate>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label>Order Type</label>
+            <select name="order_type" class="form-select">
+              <option value="Delivery">Home Delivery</option>
+              <option value="Pickup">Self Pickup</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label>Payment Method</label>
+            <select name="payment_method" class="form-select">
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Card on Delivery">Card on Delivery</option>
+              <option value="UPI">UPI</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label>Delivery Address</label>
+            <textarea name="address" class="form-control" placeholder="Enter full delivery address">{{ current_user.address or '' }}</textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-gold w-100">Place Order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="glass-card p-4">
+      <h5 class="text-white mb-3">Order Summary</h5>
+      {% for c in items %}
+      <div class="d-flex justify-content-between py-2 border-bottom" style="border-color:rgba(255,255,255,0.06)!important;">
+        <span style="color:var(--text-muted);">{{ c.menu_item.name }} × {{ c.quantity }}</span>
+        <span class="text-white">₹{{ '%.0f'|format(c.subtotal) }}</span>
+      </div>
+      {% endfor %}
+      <div class="d-flex justify-content-between mt-3 pt-3" style="border-top:1px solid rgba(212,175,55,0.3);">
+        <h5 class="text-white">Total</h5>
+        <h5 class="text-gold">₹{{ '%.0f'|format(total) }}</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

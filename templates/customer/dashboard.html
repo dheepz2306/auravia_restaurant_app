@@ -1,0 +1,75 @@
+{% extends "customer/_layout.html" %}
+{% set active = 'dashboard' %}
+{% block title %}My Dashboard | {{ RESTAURANT_NAME }}{% endblock %}
+{% block dash_content %}
+
+<div class="eyebrow">Welcome Back</div>
+<h2 class="section-title mb-4" style="font-size:2.2rem;">{{ current_user.full_name.split(' ')[0] }}'s Dashboard</h2>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-4">
+    <div class="glass-card stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+      <div><div class="stat-num">{{ order_count }}</div><div class="stat-label">Total Orders</div></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="glass-card stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+      <div><div class="stat-num">{{ reservation_count }}</div><div class="stat-label">Reservations</div></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="glass-card stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+      <div><div class="stat-num">{{ cart_count }}</div><div class="stat-label">Items in Cart</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="glass-card p-4">
+      <h5 class="text-white mb-3">Recent Orders</h5>
+      {% if recent_orders %}
+      <div class="table-responsive">
+        <table class="table table-luxury mb-0">
+          <thead><tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for o in recent_orders %}
+            <tr>
+              <td>{{ o.order_number }}</td>
+              <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+              <td class="text-gold">₹{{ '%.0f'|format(o.total_amount) }}</td>
+              <td><span class="status-badge status-{{ o.status.replace(' ', '.') }}">{{ o.status }}</span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p style="color:var(--text-muted);">No orders yet. <a href="{{ url_for('menu') }}" class="text-gold">Start ordering</a></p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="glass-card p-4">
+      <h5 class="text-white mb-3">Upcoming Reservations</h5>
+      {% if upcoming_reservations %}
+        {% for r in upcoming_reservations %}
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:rgba(255,255,255,0.06)!important;">
+          <div>
+            <div class="text-white">{{ r.reservation_date.strftime('%d %b %Y') }} · {{ r.reservation_time }}</div>
+            <small style="color:var(--text-muted);">{{ r.guests }} Guests</small>
+          </div>
+          <span class="status-badge status-{{ r.status }}">{{ r.status }}</span>
+        </div>
+        {% endfor %}
+      {% else %}
+      <p style="color:var(--text-muted);">No upcoming reservations. <a href="{{ url_for('reservation') }}" class="text-gold">Book a table</a></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

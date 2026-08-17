@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ RESTAURANT_NAME }} | {{ RESTAURANT_TAGLINE }}{% endblock %}</title>
+<meta name="description" content="{{ RESTAURANT_NAME }} — {{ RESTAURANT_TAGLINE }}. A premium multi-cuisine dining experience.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- Theme -->
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Loader -->
+<div id="site-loader">
+  <div class="loader-mark">AURAVIA</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-luxury fixed-top">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-luxury" href="{{ url_for('home') }}">AURAVIA<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('menu') }}">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('gallery') }}">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('reservation') }}">Reservation</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="{{ url_for('cart') if current_user.is_authenticated else url_for('login') }}" class="position-relative text-white" title="Cart">
+          <i class="fa-solid fa-bag-shopping fs-5"></i>
+          <span id="cart-count-badge" class="position-absolute badge rounded-pill bg-warning text-dark {% if not cart_count %}d-none{% endif %}" style="top:-8px;left:14px;font-size:0.6rem;">{{ cart_count }}</span>
+        </a>
+        {% if current_user.is_authenticated and current_user.__class__.__name__ == 'User' %}
+          <div class="dropdown">
+            <a class="btn btn-sm-gold btn-outline-gold dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user me-1"></i> {{ current_user.full_name.split(' ')[0] }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end bg-dark border-secondary">
+              <li><a class="dropdown-item text-white" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+              <li><a class="dropdown-item text-white" href="{{ url_for('profile') }}">Profile</a></li>
+              <li><a class="dropdown-item text-white" href="{{ url_for('order_history') }}">My Orders</a></li>
+              <li><a class="dropdown-item text-white" href="{{ url_for('reservation_history') }}">My Reservations</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-white" href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-sm-gold btn-outline-gold">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Flash messages -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 2000; margin-top: 80px;">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'danger' else category }} alert-auto-dismiss shadow border-0" role="alert" style="min-width:280px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer-luxury">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-2">AURAVIA<span>.</span></div>
+        <p class="text-gold mb-3" style="font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;">{{ RESTAURANT_TAGLINE }}</p>
+        <p class="mb-3">{{ RESTAURANT_NAME }} — where refined cuisine meets timeless elegance. An unforgettable dining experience, crafted with passion.</p>
+        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6>Explore</h6>
+        <a class="footer-link" href="{{ url_for('about') }}">About Us</a>
+        <a class="footer-link" href="{{ url_for('menu') }}">Our Menu</a>
+        <a class="footer-link" href="{{ url_for('gallery') }}">Gallery</a>
+        <a class="footer-link" href="{{ url_for('reservation') }}">Reservation</a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6>Account</h6>
+        <a class="footer-link" href="{{ url_for('login') }}">Customer Login</a>
+        <a class="footer-link" href="{{ url_for('register') }}">Register</a>
+        <a class="footer-link" href="{{ url_for('admin_login') }}">Admin Login</a>
+        <a class="footer-link" href="{{ url_for('contact') }}">Contact Us</a>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h6>Visit Us</h6>
+        <p class="mb-2"><i class="fa-solid fa-location-dot text-gold me-2"></i>{{ RESTAURANT_ADDRESS }}</p>
+        <p class="mb-2"><i class="fa-solid fa-phone text-gold me-2"></i>{{ RESTAURANT_PHONE }}</p>
+        <p class="mb-2"><i class="fa-solid fa-envelope text-gold me-2"></i>{{ RESTAURANT_EMAIL }}</p>
+        <p class="mb-0"><i class="fa-solid fa-clock text-gold me-2"></i>Open Daily · 11:00 AM – 11:30 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; {{ now_year if now_year else 2026 }} {{ RESTAURANT_NAME }}. All Rights Reserved. Crafted with <i class="fa-solid fa-heart text-gold"></i> for fine dining.
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

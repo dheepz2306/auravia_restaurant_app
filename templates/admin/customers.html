@@ -1,0 +1,37 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'customers' %}
+{% block title %}Manage Customers | {{ RESTAURANT_NAME }}{% endblock %}
+{% block dash_content %}
+
+<div class="eyebrow">Guest Directory</div>
+<h2 class="section-title mb-4" style="font-size:2rem;">Manage Customers</h2>
+
+<div class="glass-card p-4">
+  <div class="table-responsive">
+    <table class="table table-luxury mb-0">
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for c in customers %}
+        <tr>
+          <td class="text-white">{{ c.full_name }}</td>
+          <td style="color:var(--text-muted);">{{ c.email }}</td>
+          <td style="color:var(--text-muted);">{{ c.phone or '—' }}</td>
+          <td>{{ c.created_at.strftime('%d %b %Y') }}</td>
+          <td>{% if c.is_active %}<span class="text-success">Active</span>{% else %}<span class="text-danger">Blocked</span>{% endif %}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin_customer_toggle', user_id=c.id) }}">
+              <button class="btn btn-sm {% if c.is_active %}btn-outline-danger{% else %}btn-outline-gold{% endif %} border-0">
+                {{ 'Block' if c.is_active else 'Unblock' }}
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center" style="color:var(--text-muted);">No customers yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | {{ RESTAURANT_NAME }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="glass-card auth-card reveal">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-crown fs-2 text-gold mb-2"></i>
+      <div class="eyebrow">Restricted Access</div>
+      <h2 class="section-title" style="font-size:2rem;">Admin Login</h2>
+    </div>
+    <form class="form-luxury needs-validation" method="post" action="{{ url_for('admin_login') }}" novalidate>
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" required autofocus>
+      </div>
+      <div class="mb-4">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-gold w-100">Sign In to Dashboard</button>
+    </form>
+    <p class="text-center mt-4 mb-0" style="color:var(--text-muted);font-size:0.8rem;"></p>
+  </div>
+</div>
+{% endblock %}

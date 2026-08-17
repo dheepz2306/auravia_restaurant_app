@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid" style="margin-top:76px;">
+  <div class="row g-0">
+    <div class="col-lg-2">
+      <div class="dash-sidebar">
+        <div class="text-center mb-4 px-3">
+          <i class="fa-solid fa-crown fs-2 text-gold mb-2 d-block"></i>
+          <h6 class="text-white mb-0">{{ current_user.name }}</h6>
+          <small style="color:var(--text-muted);">Administrator</small>
+        </div>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='dashboard' }}" href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-gauge"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='categories' }}" href="{{ url_for('admin_categories') }}"><i class="fa-solid fa-tags"></i>Categories</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='menu' }}" href="{{ url_for('admin_menu_items') }}"><i class="fa-solid fa-utensils"></i>Menu Items</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='orders' }}" href="{{ url_for('admin_orders') }}"><i class="fa-solid fa-receipt"></i>Orders</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='reservations' }}" href="{{ url_for('admin_reservations') }}"><i class="fa-solid fa-calendar-check"></i>Reservations</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='customers' }}" href="{{ url_for('admin_customers') }}"><i class="fa-solid fa-users"></i>Customers</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='gallery' }}" href="{{ url_for('admin_gallery') }}"><i class="fa-solid fa-images"></i>Gallery</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if active=='messages' }}" href="{{ url_for('admin_messages') }}"><i class="fa-solid fa-envelope"></i>Messages</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}"><i class="fa-solid fa-globe"></i>View Website</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_logout') }}"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-10">
+      <div class="p-4 p-md-5">
+        {% block dash_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

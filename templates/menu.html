@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Our Menu | {{ RESTAURANT_NAME }}{% endblock %}
+{% block content %}
+
+<section class="hero" style="height:50vh;min-height:340px;">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Culinary Journey</div>
+    <h1 class="hero-title">Our <em>Menu</em></h1>
+  </div>
+</section>
+
+<section class="section pt-5">
+  <div class="container">
+
+    <form class="d-flex justify-content-center mb-4 reveal" method="get" action="{{ url_for('menu') }}">
+      {% if active_slug %}<input type="hidden" name="category" value="{{ active_slug }}">{% endif %}
+      <div class="input-group" style="max-width:420px;">
+        <input type="text" name="q" value="{{ search }}" class="form-control bg-transparent text-white border-secondary" placeholder="Search dishes...">
+        <button class="btn btn-outline-gold" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </form>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal">
+      <a href="{{ url_for('menu') }}" class="cat-pill {% if not active_slug %}active{% endif %}">All</a>
+      {% for cat in categories %}
+      <a href="{{ url_for('menu', category=cat.slug) }}" class="cat-pill {% if active_slug == cat.slug %}active{% endif %}">
+        <i class="fa-solid {{ cat.icon }} me-1"></i>{{ cat.name }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      {% for item in items %}
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="glass-card dish-card">
+          <div class="dish-img-wrap">
+            <img src="{{ url_for('static', filename='images/menu/' + item.image) }}" alt="{{ item.name }}" onerror="this.src='{{ url_for('static', filename='images/menu-placeholder.jpg') }}'">
+            {% if item.is_veg %}<span class="badge-veg" title="Veg"></span>{% else %}<span class="badge-nonveg" title="Non-Veg"></span>{% endif %}
+            {% if item.is_chef_special %}<span class="badge-special">Chef's Special</span>{% endif %}
+          </div>
+          <div class="dish-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="mb-1">{{ item.name }}</h5>
+              <span class="dish-price">₹{{ '%.0f'|format(item.price) }}</span>
+            </div>
+            <p class="dish-desc">{{ item.description }}</p>
+            <span class="badge-cat mb-3 d-inline-block">{{ item.category.name }}</span>
+            <form class="add-to-cart-form" action="{{ url_for('cart_add') }}" method="post">
+              <input type="hidden" name="menu_item_id" value="{{ item.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-gold w-100"><i class="fa-solid fa-cart-plus me-2"></i>Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center py-5">
+        <i class="fa-solid fa-utensils fs-1 text-gold mb-3"></i>
+        <p style="color:var(--text-muted);">No dishes found. Try another category or search term.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

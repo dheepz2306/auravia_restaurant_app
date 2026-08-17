@@ -1,0 +1,56 @@
+{% extends "customer/_layout.html" %}
+{% set active = 'cart' %}
+{% block title %}My Cart | {{ RESTAURANT_NAME }}{% endblock %}
+{% block dash_content %}
+
+<div class="eyebrow">Review & Checkout</div>
+<h2 class="section-title mb-4" style="font-size:2.2rem;">My Cart</h2>
+
+{% if items %}
+<div class="glass-card p-4">
+  <div class="table-responsive">
+    <table class="table table-luxury align-middle mb-0">
+      <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody>
+      {% for c in items %}
+        <tr>
+          <td class="d-flex align-items-center gap-3">
+            <img src="{{ url_for('static', filename='images/menu/' + c.menu_item.image) }}" onerror="this.src='{{ url_for('static', filename='images/menu-placeholder.jpg') }}'" width="52" height="52" style="object-fit:cover;border-radius:4px;">
+            <span class="text-white">{{ c.menu_item.name }}</span>
+          </td>
+          <td>₹{{ '%.0f'|format(c.menu_item.price) }}</td>
+          <td>
+            <form method="post" action="{{ url_for('cart_update', cart_id=c.id) }}" class="d-flex align-items-center gap-2">
+              <div class="qty-stepper d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-gold" data-action="dec">-</button>
+                <input type="number" name="quantity" value="{{ c.quantity }}" min="1" class="form-control form-control-sm text-center" style="width:56px;">
+                <button type="button" class="btn btn-sm btn-outline-gold" data-action="inc">+</button>
+              </div>
+              <button type="submit" class="btn btn-sm btn-outline-gold"><i class="fa-solid fa-rotate"></i></button>
+            </form>
+          </td>
+          <td class="text-gold">₹{{ '%.0f'|format(c.subtotal) }}</td>
+          <td>
+            <form method="post" action="{{ url_for('cart_remove', cart_id=c.id) }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger border-0"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.08);">
+    <h4 class="text-white mb-0">Total: <span class="text-gold">₹{{ '%.0f'|format(total) }}</span></h4>
+    <a href="{{ url_for('checkout') }}" class="btn btn-gold px-5">Proceed to Checkout</a>
+  </div>
+</div>
+{% else %}
+<div class="glass-card p-5 text-center">
+  <i class="fa-solid fa-bag-shopping fs-1 text-gold mb-3"></i>
+  <p style="color:var(--text-muted);">Your cart is empty.</p>
+  <a href="{{ url_for('menu') }}" class="btn btn-gold mt-2">Browse Menu</a>
+</div>
+{% endif %}
+
+{% endblock %}
